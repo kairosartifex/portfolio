@@ -51,19 +51,19 @@ export const caseStudies: CaseStudy[] = [
     },
     images: [
       {
-        src: "/projects/aakar-primary-img.webp",
+        src: "/projects/aakar-primary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-7",
         title: "Aakar Identity & Concept Symbol",
         year: "2025",
       },
       {
-        src: "/projects/aakar-secondary-img.webp",
+        src: "/projects/aakar-secondary-img.avif",
         gridClass: "col-span-12 md:col-start-8 md:col-span-5",
         title: "Aakar Architectural Identity & Material System",
         year: "2025",
       },
       {
-        src: "/projects/aakar-tertiary-img.webp",
+        src: "/projects/aakar-tertiary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-12",
         title: "Aakar Packaging & Brand Collateral Showcase",
         year: "2025",
@@ -94,13 +94,13 @@ export const caseStudies: CaseStudy[] = [
     },
     images: [
       {
-        src: "/projects/dhankamaya-primary-img.webp",
+        src: "/projects/dhankamaya-primary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-7",
         title: "Dhankamya Visual Identity and Mandala Emblem",
         year: "2025",
       },
       {
-        src: "/projects/dhankamya-secondary-img.webp",
+        src: "/projects/dhankamya-secondary-img.avif",
         gridClass: "col-span-12 md:col-start-8 md:col-span-5",
         title: "Dhankamya Natural Stone Jewelry Collection",
         year: "2025",
@@ -131,25 +131,25 @@ export const caseStudies: CaseStudy[] = [
     },
     images: [
       {
-        src: "/projects/lorive-primary-img.webp",
+        src: "/projects/lorive-primary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-7",
         title: "Lorive Premium Perfume Branding",
         year: "2025",
       },
       {
-        src: "/projects/lorive-secondary-img.webp",
+        src: "/projects/lorive-secondary-img.avif",
         gridClass: "col-span-12 md:col-start-8 md:col-span-5",
         title: "Lorive Artesanal Fragrance Packaging System",
         year: "2025",
       },
       {
-        src: "/projects/lorive-tertiary-img.webp",
+        src: "/projects/lorive-tertiary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-5",
         title: "Lorive Brand Identity & Visual Assets",
         year: "2025",
       },
       {
-        src: "/projects/lorive-quaternary-img.webp",
+        src: "/projects/lorive-quaternary-img.avif",
         gridClass: "col-span-12 md:col-start-6 md:col-span-7",
         title: "Lorive Fragrance Product Showcase",
         year: "2025",
@@ -180,13 +180,13 @@ export const caseStudies: CaseStudy[] = [
     },
     images: [
       {
-        src: "/projects/mechtech-primary-img.webp",
+        src: "/projects/mechtech-primary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-7",
         title: "MechTech Digital Dashboard Interface",
         year: "2026",
       },
       {
-        src: "/projects/mechtech-secondary-img.webp",
+        src: "/projects/mechtech-secondary-img.avif",
         gridClass: "col-span-12 md:col-start-8 md:col-span-5",
         title: "MechTech Brand Identity & Infrastructure System",
         year: "2026",
@@ -217,25 +217,25 @@ export const caseStudies: CaseStudy[] = [
     },
     images: [
       {
-        src: "/projects/dhankamya-uiux-primary-img.webp",
+        src: "/projects/dhankamya-uiux-primary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-7",
         title: "Dhankamya Hero & Home Section UI",
         year: "2025",
       },
       {
-        src: "/projects/dhankamya-uiux-secondary-img.webp",
+        src: "/projects/dhankamya-uiux-secondary-img.avif",
         gridClass: "col-span-12 md:col-start-8 md:col-span-5",
         title: "Dhankamya About Us Section UI",
         year: "2025",
       },
       {
-        src: "/projects/dhankamya-uiux-tertiary-img.webp",
+        src: "/projects/dhankamya-uiux-tertiary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-5",
         title: "Dhankamya Hot Products Showcase UI",
         year: "2025",
       },
       {
-        src: "/projects/dhankamya-uiux-quaternary-img.webp",
+        src: "/projects/dhankamya-uiux-quaternary-img.avif",
         gridClass: "col-span-12 md:col-start-6 md:col-span-7",
         title: "Dhankamya Contact & Footer Section UI",
         year: "2025",
@@ -266,31 +266,31 @@ export const caseStudies: CaseStudy[] = [
     },
     images: [
       {
-        src: "/projects/luxora-ui-primary-img.webp",
+        src: "/projects/luxora-ui-primary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-7",
         title: "Luxora Landing & Hero Section UI",
         year: "2025",
       },
       {
-        src: "/projects/luxora-ui-secondary-img.webp",
+        src: "/projects/luxora-ui-secondary-img.avif",
         gridClass: "col-span-12 md:col-start-8 md:col-span-5",
         title: "Luxora Contact Section UI",
         year: "2025",
       },
       {
-        src: "/projects/luxora-ui-tertiary-img.webp",
+        src: "/projects/luxora-ui-tertiary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-5",
         title: "Luxora Featured Products Section UI",
         year: "2025",
       },
       {
-        src: "/projects/luxora-ui-quaternary-img.webp",
+        src: "/projects/luxora-ui-quaternary-img.avif",
         gridClass: "col-span-12 md:col-start-6 md:col-span-7",
         title: "Luxora Our Story Section UI",
         year: "2025",
       },
       {
-        src: "/projects/luxora-ui-quinary-img.webp",
+        src: "/projects/luxora-ui-quinary-img.avif",
         gridClass: "col-span-12 md:col-start-1 md:col-span-12",
         title: "Luxora FAQ Section UI",
         year: "2025",
@@ -316,8 +316,8 @@ export const workGridProjects: WorkGridProject[] = [
   {
     title: 'DHANKAMYA',
     year: '2025',
-    image: '/projects/dhankamaya-primary-img.webp',
-    secondaryImage: '/projects/dhankamya-secondary-img.webp',
+    image: '/projects/dhankamaya-primary-img.avif',
+    secondaryImage: '/projects/dhankamya-secondary-img.avif',
     badge: 'BRANDING PROJECT',
     gridClass: 'col-span-3 md:col-start-2 md:col-span-2',
     slug: 'dhankamya',
@@ -327,8 +327,8 @@ export const workGridProjects: WorkGridProject[] = [
   {
     title: 'AAKAR',
     year: '2025',
-    image: '/projects/aakar-primary-img.webp',
-    secondaryImage: '/projects/aakar-secondary-img.webp',
+    image: '/projects/aakar-primary-img.avif',
+    secondaryImage: '/projects/aakar-secondary-img.avif',
     badge: 'BRANDING PROJECT',
     gridClass: 'col-span-3 md:col-start-1 md:col-span-1',
     slug: 'aakar',
@@ -336,8 +336,8 @@ export const workGridProjects: WorkGridProject[] = [
   {
     title: 'LORIVE',
     year: '2025',
-    image: '/projects/lorive-primary-img.webp',
-    secondaryImage: '/projects/lorive-secondary-img.webp',
+    image: '/projects/lorive-primary-img.avif',
+    secondaryImage: '/projects/lorive-secondary-img.avif',
     badge: 'BRANDING PROJECT',
     gridClass: 'col-span-3 md:col-start-2 md:col-span-1',
     slug: 'lorive',
@@ -345,8 +345,8 @@ export const workGridProjects: WorkGridProject[] = [
   {
     title: 'MECHTECH',
     year: '2026',
-    image: '/projects/mechtech-primary-img.webp',
-    secondaryImage: '/projects/mechtech-secondary-img.webp',
+    image: '/projects/mechtech-primary-img.avif',
+    secondaryImage: '/projects/mechtech-secondary-img.avif',
     badge: 'BRANDING PROJECT',
     gridClass: 'col-span-3 md:col-start-2 md:col-span-1',
     slug: 'mechtech',
@@ -354,8 +354,8 @@ export const workGridProjects: WorkGridProject[] = [
   {
     title: 'DHANKAMYA',
     year: '2025',
-    image: '/projects/dhankamya-uiux-primary-img.webp',
-    secondaryImage: '/projects/dhankamya-uiux-secondary-img.webp',
+    image: '/projects/dhankamya-uiux-primary-img.avif',
+    secondaryImage: '/projects/dhankamya-uiux-secondary-img.avif',
     badge: 'UI/UX PROJECT',
     gridClass: 'col-span-3 md:col-start-3 md:col-span-1',
     slug: 'dhankamya-uiux',
@@ -363,8 +363,8 @@ export const workGridProjects: WorkGridProject[] = [
   {
     title: 'LUXORA',
     year: '2025',
-    image: '/projects/luxora-ui-primary-img.webp',
-    secondaryImage: '/projects/luxora-ui-secondary-img.webp',
+    image: '/projects/luxora-ui-primary-img.avif',
+    secondaryImage: '/projects/luxora-ui-secondary-img.avif',
     badge: 'UI/UX PROJECT',
     gridClass: 'col-span-3 md:col-start-1 md:col-span-2',
     slug: 'luxora',
