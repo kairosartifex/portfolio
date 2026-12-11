@@ -5,7 +5,7 @@ export default function ContactFooter() {
 
   return (
     <section 
-      className="relative w-full h-screen px-10 max-md:px-6 pb-12 max-md:pb-8 pt-24 flex flex-col justify-between font-secondary text-[0.85rem]" 
+      className="relative w-full h-screen px-10 max-md:px-6 pb-12 max-md:pb-8 pt-24 flex flex-col justify-between font-secondary text-[0.85rem] [content-visibility:auto] [contain-intrinsic-size:auto_100vh]" 
       id="contact"
     >
       {/* Centered container with max-w matching the page grid content width */}

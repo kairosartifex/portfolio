@@ -235,11 +235,11 @@ export default function ShaderBackground() {
       const width = window.innerWidth;
       const height = window.innerHeight;
 
-      // Cap resolution to 1.5 on high-DPI desktop, and lock to 1.0 on mobile to optimize GPU fragment filling
-      const dpr = isMobileDevice ? 1.0 : Math.min(window.devicePixelRatio, 1.5);
+      // Lock DPR to 1.0 for smooth gradient shader to minimize GPU fragment fill cost
+      const dpr = 1.0;
 
       const widthChanged = width !== lastWidth;
-      const heightChangedSignificant = Math.abs(height - (canvas.height / dpr)) > 80;
+      const heightChangedSignificant = Math.abs(height - canvas.height) > 80;
 
       if (widthChanged || heightChangedSignificant) {
         lastWidth = width;
@@ -332,12 +332,25 @@ export default function ShaderBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isLoopActive = false;
     const particles: Particle[] = [];
     const gridSize = 18; // Size of grid blocks
     let lastMouseX = -1000;
     let lastMouseY = -1000;
     let currentMousePos = { x: -1000, y: -1000 };
+
+    // Cache accent color instead of calling getComputedStyle() every frame
+    let cachedAccentColor = '#C6FD50';
+    const updateAccentColor = () => {
+      const style = getComputedStyle(document.body);
+      cachedAccentColor =
+        style.getPropertyValue('--accent').trim() ||
+        style.getPropertyValue('--color-accent').trim() ||
+        '#C6FD50';
+    };
+    updateAccentColor();
+    window.addEventListener('theme-toggled', updateAccentColor);
 
     const handleResize = () => {
       canvas.width = window.innerWidth;
@@ -345,6 +358,13 @@ export default function ShaderBackground() {
     };
     handleResize();
     window.addEventListener('resize', handleResize);
+
+    const ensureLoop = () => {
+      if (!isLoopActive) {
+        isLoopActive = true;
+        render();
+      }
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
       const mouseX = e.clientX;
@@ -386,15 +406,13 @@ export default function ShaderBackground() {
 
       lastMouseX = mouseX;
       lastMouseY = mouseY;
+      ensureLoop();
     };
 
     window.addEventListener('mousemove', handleMouseMove);
 
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const style = getComputedStyle(document.body);
-      const accentColor = style.getPropertyValue('--accent').trim() || style.getPropertyValue('--color-accent').trim() || '#C6FD50';
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
@@ -416,7 +434,7 @@ export default function ShaderBackground() {
           const easeLife = p.life * p.life * (3 - 2 * p.life);
 
           ctx.globalAlpha = easeLife;
-          ctx.fillStyle = accentColor;
+          ctx.fillStyle = cachedAccentColor;
 
           const size = gridSize * easeLife;
           const offset = (gridSize - size) / 2;
@@ -429,19 +447,24 @@ export default function ShaderBackground() {
       if (currentMousePos.x !== -1000) {
         const currentGridX = Math.floor(currentMousePos.x / gridSize) * gridSize;
         const currentGridY = Math.floor(currentMousePos.y / gridSize) * gridSize;
-        ctx.fillStyle = accentColor;
+        ctx.fillStyle = cachedAccentColor;
         ctx.globalAlpha = 1.0;
         ctx.fillRect(currentGridX, currentGridY, gridSize, gridSize);
       }
 
       ctx.globalAlpha = 1.0;
-      animationFrameId = requestAnimationFrame(render);
+
+      if (particles.length > 0 || currentMousePos.x !== -1000) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        isLoopActive = false;
+      }
     };
-    render();
 
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('theme-toggled', updateAccentColor);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

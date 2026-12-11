@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Mr De Haviland';
-  src: url('/fonts/MrDeHaviland.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* Default Theme: Dark (Blueish/Black) */
   --background: #0A0A0A;
@@ -79,13 +71,8 @@ body {
   scrollbar-width: none; /* Firefox */
 }
 
-/* Hide content by default only if JS is active, preventing FOUC flash before Loader renders */
-html.js-enabled .page-content-wrapper {
-  opacity: 0;
-  transition: opacity 0.3s ease-out;
-}
-/* Show content once the Loader canvas has drawn its first frame */
-html.js-enabled.ready .page-content-wrapper {
+/* Keep content visible immediately on SSR/initial paint for fast FCP & LCP */
+.page-content-wrapper {
   opacity: 1;
 }
 

@@ -2,12 +2,11 @@ import Header from '@/components/Header';
 import FooterWidgets from '@/components/FooterWidgets';
 import InteractiveGrid from '@/components/InteractiveGrid';
 import ShaderBackground from '@/components/ShaderBackground';
-import ScrollDeformedCanvas from '@/components/ScrollDeformedCanvas';
+import { DeferredScrollDeformedCanvas, DeferredCursorShowcase } from '@/components/DeferredWebGL';
 
 import HeroSection from '@/components/HeroSection';
 import Bio from '@/components/Bio';
 import WorkGrid from '@/components/WorkGrid';
-import CursorShowcase from '@/components/CursorShowcase';
 import ContactFooter from '@/components/ContactFooter';
 
 import { BRAND, SITE_URL } from '@/lib/constants';
@@ -19,8 +18,8 @@ export default function Home() {
       {/* Background WebGL Shader Waves & Pixel mouse trail */}
       <ShaderBackground />
 
-      {/* WebGL scroll image deformation canvas */}
-      <ScrollDeformedCanvas />
+      {/* WebGL scroll image deformation canvas (deferred until idle) */}
+      <DeferredScrollDeformedCanvas />
 
       {/* Interactive dotted grid overlay */}
       <InteractiveGrid />
@@ -41,7 +40,7 @@ export default function Home() {
         <WorkGrid />
 
         {/* Full-width scroll sequence and footer */}
-        <CursorShowcase />
+        <DeferredCursorShowcase />
         <ContactFooter />
 
         {/* Server-rendered structured content for AI crawlers and agents */}

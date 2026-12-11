@@ -438,5 +438,3 @@ export default function CursorShowcase() {
     </div>
   );
 }
-
-useGLTF.preload('/model/cursor-3d.glb');

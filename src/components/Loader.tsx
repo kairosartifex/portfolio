@@ -44,53 +44,31 @@ export default function Loader({ onComplete, onRevealStart }: LoaderProps) {
     resize();
     window.addEventListener('resize', resize);
 
-    let currentProgress = 0;
     let animationFrame: number;
     const grid = new Set<string>();
 
-    let revealTimeout1: NodeJS.Timeout | null = null;
-    let revealTimeout2: NodeJS.Timeout | null = null;
-
-    const interval = setInterval(() => {
-      currentProgress += Math.floor(Math.random() * 15) + 5;
-      if (currentProgress >= 100) {
-        currentProgress = 100;
-        clearInterval(interval);
-
-        // Start Reveal Sequence with a longer delay so it feels deliberate
-        revealTimeout1 = setTimeout(() => {
-          setIsRevealing(true);
-          isRevealingRef.current = true;
-          if (onRevealStart) onRevealStart();
-          // Wait for the bar to fade out a bit before punching the hole
-          revealTimeout2 = setTimeout(startReveal, 300);
-        }, 500);
-      }
-      setProgress(currentProgress);
-    }, 80);
-
     const startReveal = () => {
-      const pSize = window.innerWidth < 768 ? 12 : 18; // Smaller grid cell size for smaller circles
+      setIsRevealing(true);
+      isRevealingRef.current = true;
+      if (onRevealStart) onRevealStart();
+
+      const pSize = window.innerWidth < 768 ? 14 : 20;
       let radius = 0;
       const maxRadius = Math.max(canvas.width, canvas.height) * 1.5;
       const centerX = canvas.width / 2;
       const centerY = canvas.height / 2;
-      const bandSize = 400; // Halftone transition edge width
-      const maxDotSize = pSize * 0.75; // Ensures diagonal overlap
+      const bandSize = 320;
+      const maxDotSize = pSize * 0.75;
 
-      // This makes future draw calls "erase" the existing canvas pixels
       ctx.globalCompositeOperation = 'destination-out';
 
       const render = () => {
-        // We want the radius to eventually exceed maxRadius + bandSize.
-        // We calculate distance to a target that is further away so it doesn't asymptote to 0 velocity.
         const targetRadius = maxRadius + bandSize;
-        radius += (targetRadius - radius) * 0.015 + 1.0; // Buttery smooth and slower reveal
+        radius += (targetRadius - radius) * 0.14 + 16;
 
         const cols = Math.ceil(canvas.width / pSize);
         const rows = Math.ceil(canvas.height / pSize);
 
-        // Optimize loop by only checking cells near the current radius boundary
         const startCol = Math.max(0, Math.floor((centerX - radius - bandSize) / pSize));
         const endCol = Math.min(cols, Math.ceil((centerX + radius + bandSize) / pSize));
         const startRow = Math.max(0, Math.floor((centerY - radius - bandSize) / pSize));
@@ -106,7 +84,6 @@ export default function Loader({ onComplete, onRevealStart }: LoaderProps) {
               const diff = radius - dist;
 
               if (diff > 0) {
-                // Dot size grows from 0 to maxDotSize based on distance into the radius
                 const dotRadius = Math.min((diff / bandSize) * maxDotSize, maxDotSize);
 
                 ctx.beginPath();
@@ -114,7 +91,6 @@ export default function Loader({ onComplete, onRevealStart }: LoaderProps) {
                 ctx.fill();
 
                 if (dotRadius >= maxDotSize) {
-                  // Fully erased, no need to redraw this grid cell in future frames
                   grid.add(key);
                 }
               }
@@ -122,21 +98,22 @@ export default function Loader({ onComplete, onRevealStart }: LoaderProps) {
           }
         }
 
-        // We check against targetRadius so it cleanly finishes
         if (radius <= targetRadius) {
           animationFrame = requestAnimationFrame(render);
         } else {
-          onComplete(); // Remove loader from DOM entirely
+          onComplete();
         }
       };
 
       render();
     };
 
+    // Start reveal immediately on next frame so LCP is not blocked by artificial timers
+    setProgress(100);
+    const revealTimer = setTimeout(startReveal, 50);
+
     return () => {
-      clearInterval(interval);
-      if (revealTimeout1) clearTimeout(revealTimeout1);
-      if (revealTimeout2) clearTimeout(revealTimeout2);
+      clearTimeout(revealTimer);
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(animationFrame);
     };

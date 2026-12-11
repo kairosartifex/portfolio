@@ -7,7 +7,7 @@ import HalftoneHoverImage from './HalftoneHoverImage';
 
 export default function WorkGrid() {
   return (
-    <section className="w-full px-10 max-md:px-4 pt-36 pb-24 select-none" id="work">
+    <section className="w-full px-10 max-md:px-4 pt-36 pb-24 select-none [content-visibility:auto] [contain-intrinsic-size:auto_1400px]" id="work">
       <div className="mb-20 flex flex-col gap-6 max-w-xl">
         <h2 className="font-primary text-[clamp(2.5rem,8.5vw,7.5rem)] max-md:text-[3.2rem] font-light uppercase leading-[0.95] tracking-tight text-foreground m-0">
           Selected Work
